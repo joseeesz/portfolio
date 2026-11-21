@@ -1,707 +1,431 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>José Luis Sánchez — Economista & Data Analyst</title>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>José Luis Sánchez | Economista</title>
+<meta name="description" content="Economista en Toluca. Finanzas, negocio y datos para entender un problema y proponer una salida que se pueda ejecutar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
 :root{
-  --bg:#f4efe6;
-  --surface:#ede7db;
-  --surface2:#e5ddd0;
-  --border:rgba(100,75,45,0.12);
-  --accent:#7a5c38;
-  --accent-dim:rgba(122,92,56,0.1);
-  --text:#2a1e12;
-  --muted:#7a6e62;
-  --muted2:#a8998a;
-  --serif:'F37 Caslon Display','EB Garamond',Georgia,serif;
-  --sans:'DM Sans',system-ui,sans-serif;
+  --paper:#F5F7F3;
+  --ink:#13213A;
+  --muted:#566173;
+  --line:#D6DDD4;
+  --jade:#0F7B5F;
+  --jade-soft:#E3EFE8;
+  --mint:#7DDBB7;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Playfair Display',Georgia,serif;
+  --wrap:1180px;
 }
-
 html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.1rem;line-height:1.72;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--jade);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 2rem}
 
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:var(--sans);
-  font-size:16px;
-  line-height:1.7;
-  overflow-x:hidden;
-}
+header.top{position:sticky;top:0;z-index:20;background:rgba(245,247,243,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.mark{font-family:var(--display);font-weight:800;font-size:1.05rem;text-decoration:none;letter-spacing:-.01em}
+.mark span{color:var(--jade)}
+nav ul{display:flex;gap:1.75rem;list-style:none}
+nav a{font-family:var(--display);font-size:.95rem;text-decoration:none;color:var(--muted);transition:color .2s}
+nav a:hover{color:var(--ink)}
 
-/* WEBGL CANVAS — fondo global */
-#bg-canvas{
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:0;
-  pointer-events:none;
-}
+.hero{padding:6rem 0 4.5rem}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(3.4rem,10vw,8.4rem);line-height:.9;letter-spacing:-.05em}
+.hero-row{display:grid;grid-template-columns:1fr 280px;gap:4rem;align-items:end;margin-top:2.75rem}
+.lede{font-size:clamp(1.3rem,2.1vw,1.7rem);line-height:1.45;max-width:30ch}
+.lede-sub{font-size:1.05rem;color:var(--muted);margin-top:1.25rem;max-width:46ch}
+.stacked{display:flex;flex-direction:column;gap:.7rem}
+.pill{display:flex;justify-content:center;align-items:center;font-family:var(--display);font-weight:500;font-size:1rem;text-decoration:none;padding:.95rem 1.5rem;border-radius:999px;border:1.5px solid var(--ink);transition:background .2s,color .2s,border-color .2s;cursor:pointer;width:100%}
+.pill-solid{background:var(--ink);color:var(--paper)}
+.pill-solid:hover{background:var(--jade);border-color:var(--jade)}
+.pill-line{background:transparent;color:var(--ink)}
+.pill-line:hover{background:var(--ink);color:var(--paper)}
 
-/* todo el contenido sobre el canvas */
-nav,section,footer{position:relative;z-index:2}
+.tape{background:var(--ink);color:var(--paper);overflow:hidden}
+.tape-track{display:flex;width:max-content;animation:tape 60s linear infinite}
+.tape:hover .tape-track{animation-play-state:paused}
+.tape ul{display:flex;list-style:none}
+.tape li{display:flex;align-items:baseline;gap:.6rem;padding:1.05rem 2.25rem;border-right:1px solid rgba(245,247,243,.14);white-space:nowrap;font-family:var(--display);font-size:.95rem;color:rgba(245,247,243,.72)}
+.tape li b{font-weight:700;font-size:1.25rem;color:var(--mint);font-variant-numeric:tabular-nums}
+@keyframes tape{to{transform:translateX(-50%)}}
 
-/* NAV */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;justify-content:space-between;align-items:center;
-  padding:1.25rem 3rem;
-  background:rgba(244,239,230,0.75);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
-  transition:background 0.3s;
-}
-.nav-logo{font-family:var(--serif);font-size:1.1rem;color:var(--accent)}
-.nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{
-  text-decoration:none;color:var(--muted);font-size:0.78rem;
-  letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;
-}
-.nav-links a:hover{color:var(--text)}
+section.block{padding:6rem 0;border-bottom:1px solid var(--line)}
+.block-grid{display:grid;grid-template-columns:240px 1fr;gap:3.5rem}
+.block h2{font-family:var(--display);font-weight:700;font-size:1.95rem;letter-spacing:-.02em;line-height:1.1;position:sticky;top:96px}
+.block h2 small{display:block;font-family:var(--body);font-weight:400;font-style:italic;font-size:1.02rem;color:var(--muted);letter-spacing:0;margin-top:.7rem;line-height:1.45}
 
-/* HERO */
-#hero{
-  min-height:100vh;
-  display:flex;align-items:center;
-  padding:9rem 3rem 5rem;
-  border-bottom:1px solid var(--border);
-}
-.hero-inner{
-  max-width:800px;margin:0 auto;width:100%;
-  text-align:center;
-}
-.hero-tag{
-  display:inline-flex;align-items:center;gap:0.5rem;
-  font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;
-  color:var(--accent);border:1px solid rgba(122,92,56,0.25);
-  padding:0.36rem 0.9rem;border-radius:100px;margin-bottom:1.8rem;
-}
-.hero-name{
-  font-family:var(--serif);font-size:clamp(1.1rem,2.2vw,1.6rem);
-  color:var(--muted);letter-spacing:0.04em;margin-bottom:0.6rem;
-  font-weight:400;
-}
-.hero-tag::before{
-  content:'';width:6px;height:6px;border-radius:50%;
-  background:var(--accent);animation:pulse 2s infinite;
-}
-@keyframes pulse{
-  0%,100%{opacity:1;transform:scale(1)}
-  50%{opacity:0.4;transform:scale(0.7)}
-}
-h1{
-  font-family:var(--serif);
-  font-size:clamp(2.7rem,5.4vw,4.95rem);
-  line-height:1.05;font-weight:700;
-  color:var(--text);margin-bottom:1.35rem;letter-spacing:-0.02em;
-}
-h1 em{color:var(--accent);font-style:normal}
-.hero-sub{
-  color:var(--muted);font-size:0.95rem;
-  max-width:468px;margin:0 auto 1.58rem;line-height:1.85;
-}
-.hero-roles{
-  display:flex;flex-wrap:wrap;justify-content:center;
-  gap:0.5rem;margin-bottom:2.25rem;
-}
-.role-pill{
-  font-size:0.65rem;letter-spacing:0.06em;
-  background:rgba(122,92,56,0.08);color:var(--accent);
-  border:1px solid rgba(122,92,56,0.18);
-  padding:0.27rem 0.81rem;border-radius:100px;
-}
-.btn-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-.btn{
-  padding:0.72rem 1.8rem;border-radius:100px;
-  font-size:0.79rem;font-family:var(--sans);
-  cursor:pointer;text-decoration:none;
-  transition:all 0.25s;display:inline-block;
-}
-.btn-primary{background:var(--accent);color:#fff;font-weight:500;border:none}
-.btn-primary:hover{background:#5e4528;transform:translateY(-1px)}
-.btn-outline{
-  background:rgba(255,255,255,0.5);
-  border:1px solid var(--border);color:var(--text);
-  backdrop-filter:blur(8px);
-}
-.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.project{display:grid;grid-template-columns:1fr 240px;gap:2.75rem;padding:2.75rem 0;border-top:1px solid var(--line)}
+.project:first-child{border-top:none;padding-top:0}
+.project .kind{font-family:var(--display);font-size:.95rem;color:var(--jade);font-weight:500;margin-bottom:.45rem}
+.project h3{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.5vw,2rem);letter-spacing:-.025em;line-height:1.12;margin-bottom:1rem}
+.project p{max-width:60ch;margin-bottom:.85rem}
+.built{font-style:italic;color:var(--muted);font-size:1rem}
+.repo{display:inline-block;font-family:var(--display);font-size:.95rem;font-weight:500;text-decoration:none;border-bottom:1.5px solid var(--jade);padding-bottom:1px;margin-top:.35rem}
+.repo:hover{color:var(--jade)}
+.figures{list-style:none;display:flex;flex-direction:column;gap:1.2rem;padding-left:1.25rem;border-left:1px solid var(--line);align-self:start}
+.figures li{display:flex;flex-direction:column}
+.figures b{font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1;letter-spacing:-.03em;color:var(--jade);font-variant-numeric:tabular-nums}
+.figures span{font-family:var(--display);font-size:.9rem;color:var(--muted);margin-top:.3rem;line-height:1.35}
 
-/* SECTIONS */
-section{padding:7rem 3rem}
-.section-inner{max-width:1100px;margin:0 auto}
-.section-label{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:0.85rem}
-h2{font-family:var(--serif);font-size:clamp(1.9rem,3.5vw,2.8rem);margin-bottom:1rem;color:var(--text)}
-.section-divider{width:3rem;height:1px;background:var(--accent);opacity:0.3;margin-bottom:3rem}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:3rem 3.5rem}
+.kit{list-style:none;margin-top:1.1rem;border-top:1px solid var(--line)}
+.kit li{font-family:var(--display);font-size:.95rem;line-height:1.45;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.how h3{font-family:var(--display);font-weight:700;font-size:1.45rem;letter-spacing:-.02em;margin-bottom:.75rem}
+.how p{font-size:1.02rem}
+.how-intro{font-size:1.4rem;line-height:1.5;max-width:40ch;margin-bottom:3rem}
 
-/* SCROLL REVEAL */
-.reveal{
-  opacity:0;transform:translateY(32px);
-  transition:opacity 0.75s cubic-bezier(0.22,1,0.36,1),
-              transform 0.75s cubic-bezier(0.22,1,0.36,1);
-}
-.reveal.visible{opacity:1;transform:translateY(0)}
-.reveal-delay-1{transition-delay:0.1s}
-.reveal-delay-2{transition-delay:0.2s}
-.reveal-delay-3{transition-delay:0.3s}
-.reveal-delay-4{transition-delay:0.4s}
-.reveal-delay-5{transition-delay:0.5s}
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:190px 1fr;gap:2rem;padding:1.4rem 0;border-top:1px solid var(--line)}
+.timeline li:first-child{border-top:none;padding-top:0}
+.timeline time{font-family:var(--display);font-size:.95rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.timeline h3{font-family:var(--display);font-weight:600;font-size:1.15rem;line-height:1.3}
+.timeline .org{color:var(--jade);font-family:var(--display);font-size:.95rem;margin:.15rem 0 .35rem}
+.timeline p{color:var(--muted);font-size:1rem;max-width:60ch}
+.subhead{font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:-.01em;margin:3.5rem 0 1.5rem}
+.langs{display:flex;gap:3rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line);font-family:var(--display)}
+.langs b{display:block;font-size:1.15rem;font-weight:600}
+.langs span{color:var(--muted);font-size:.95rem}
 
-/* ABOUT */
-.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:5rem;align-items:start}
-.about-text{color:var(--muted);line-height:1.9}
-.about-text p{margin-bottom:1.1rem;font-size:0.96rem}
-.skills-list{display:flex;flex-direction:column;gap:1.1rem}
-.skill-item{display:flex;flex-direction:column;gap:0.45rem}
-.skill-label{
-  font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;
-  color:var(--muted);display:flex;justify-content:space-between;
-}
-.skill-bar-bg{height:2px;background:rgba(122,92,56,0.1);border-radius:2px;overflow:hidden}
-.skill-bar{
-  height:2px;background:var(--accent);border-radius:2px;
-  width:0;transition:width 1.2s cubic-bezier(0.22,1,0.36,1);
-}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
+.contact-intro{font-size:1.4rem;line-height:1.5;max-width:28ch;margin-bottom:2rem}
+.channels{list-style:none;font-family:var(--display)}
+.channels li{border-top:1px solid var(--line)}
+.channels li:last-child{border-bottom:1px solid var(--line)}
+.channels a,.channels div{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;text-decoration:none;font-size:1.02rem}
+.channels a:hover{color:var(--jade)}
+.channels small{color:var(--muted);font-size:.92rem}
+form label{display:block;font-family:var(--display);font-weight:500;font-size:.95rem;margin-bottom:.4rem}
+form .field{margin-bottom:1.2rem}
+form input,form textarea{width:100%;font-family:var(--display);font-size:1rem;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:.85rem 1.1rem;transition:border-color .2s}
+form input:focus,form textarea:focus{outline:none;border-color:var(--jade)}
+form textarea{min-height:140px;resize:vertical}
+.form-note{font-family:var(--display);font-size:.88rem;color:var(--muted);margin-top:.75rem;text-align:center}
 
-/* PROJECTS */
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem}
-.project-card{
-  background:rgba(255,255,255,0.45);
-  border:1px solid var(--border);border-radius:16px;
-  padding:1.75rem;
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  transition:border-color 0.25s,transform 0.3s cubic-bezier(0.22,1,0.36,1),
-             box-shadow 0.3s;cursor:default;
-}
-.project-card:hover{
-  border-color:rgba(122,92,56,0.3);
-  transform:translateY(-4px);
-  box-shadow:0 16px 40px rgba(100,75,45,0.1);
-}
-.project-tag{
-  display:inline-block;font-size:0.67rem;text-transform:uppercase;letter-spacing:0.1em;
-  background:var(--accent-dim);color:var(--accent);
-  padding:0.25rem 0.7rem;border-radius:100px;margin-bottom:1rem;
-}
-.project-card h3{font-family:var(--serif);font-size:1.15rem;margin-bottom:0.75rem;color:var(--text)}
-.project-card p{color:var(--muted);font-size:0.87rem;line-height:1.75;margin-bottom:1.25rem}
-.project-tools{display:flex;flex-wrap:wrap;gap:0.4rem}
-.github-badge{
-  display:inline-flex;align-items:center;gap:0.35rem;
-  font-size:0.64rem;letter-spacing:0.06em;
-  background:rgba(122,92,56,0.08);
-  border:1px solid rgba(122,92,56,0.22);
-  color:var(--accent);padding:0.22rem 0.6rem;
-  border-radius:100px;margin-bottom:0.75rem;
-  text-decoration:none;transition:background 0.2s,border-color 0.2s;
-}
-.github-badge:hover{background:rgba(122,92,56,0.15);border-color:var(--accent)}
-.tool-badge{
-  font-size:0.67rem;background:rgba(122,92,56,0.06);
-  border:1px solid rgba(122,92,56,0.15);
-  color:var(--muted);padding:0.2rem 0.65rem;border-radius:100px;
-}
+footer{padding:2.25rem 0}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;font-family:var(--display);font-size:.92rem;color:var(--muted)}
 
-/* EXPERIENCE */
-.timeline{display:flex;flex-direction:column}
-.timeline-item{
-  display:grid;grid-template-columns:160px 1fr;
-  gap:2rem;padding:2rem 0;border-bottom:1px solid var(--border);
+@media (max-width:900px){
+  .hero-row,.block-grid,.project,  .block h2{position:static}
+  .figures{flex-direction:row;flex-wrap:wrap;gap:1.5rem 2.25rem;border-left:none;padding-left:0}
+    .timeline li{grid-template-columns:1fr;gap:.25rem}
+  .stacked{max-width:340px}
 }
-.timeline-item:last-child{border-bottom:none}
-.timeline-date{font-size:0.76rem;color:var(--muted2);padding-top:0.2rem}
-.timeline-content h3{font-size:1rem;font-weight:500;margin-bottom:0.2rem;color:var(--text)}
-.timeline-content .org{font-size:0.82rem;color:var(--accent);margin-bottom:0.65rem}
-.timeline-content p{color:var(--muted);font-size:0.87rem}
-
-/* CONTACT */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
-.contact-text{color:var(--muted);line-height:1.9;margin-bottom:2rem;font-size:0.95rem}
-.contact-links{display:flex;flex-direction:column;gap:0.85rem}
-.contact-link{
-  display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;
-  background:rgba(255,255,255,0.45);border:1px solid var(--border);border-radius:12px;
-  text-decoration:none;color:var(--text);font-size:0.87rem;
-  backdrop-filter:blur(8px);transition:border-color 0.2s,transform 0.2s;
+@media (max-width:640px){
+  .wrap{padding:0 1.25rem}
+  nav ul{display:none}
+  .hero{padding:4rem 0 3rem}
+  section.block{padding:4rem 0}
+  .langs{flex-direction:column;gap:1rem}
+  footer .wrap{flex-direction:column}
 }
-.contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateX(4px)}
-.contact-icon{font-size:0.95rem;width:20px;text-align:center;color:var(--muted2)}
-.form-group{margin-bottom:1.25rem}
-.form-group label{
-  display:block;font-size:0.72rem;text-transform:uppercase;
-  letter-spacing:0.1em;color:var(--muted);margin-bottom:0.5rem;
-}
-.form-group input,.form-group textarea{
-  width:100%;
-  background:rgba(255,255,255,0.5);
-  border:1px solid var(--border);
-  color:var(--text);padding:0.75rem 1rem;border-radius:10px;
-  font-family:var(--sans);font-size:0.87rem;outline:none;
-  backdrop-filter:blur(8px);
-  transition:border-color 0.2s;
-}
-.form-group input::placeholder,.form-group textarea::placeholder{color:var(--muted2)}
-.form-group input:focus,.form-group textarea:focus{border-color:var(--accent)}
-.form-group textarea{min-height:120px;resize:vertical}
-
-/* FOOTER */
-footer{
-  padding:2rem 3rem;
-  display:flex;justify-content:space-between;align-items:center;
-  color:var(--muted2);font-size:0.75rem;
-  border-top:1px solid var(--border);
-}
-.footer-name{font-family:var(--serif);color:var(--accent);font-size:1rem}
-
-@media(max-width:768px){
-  nav{padding:1rem 1.5rem}
-  .nav-links{display:none}
-  #hero,section{padding:6rem 1.5rem 3rem}
-  .about-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem}
-  .timeline-item{grid-template-columns:1fr;gap:0.25rem}
-  footer{flex-direction:column;gap:0.5rem;text-align:center}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tape-track{animation:none}
+  .tape{overflow-x:auto}
 }
 </style>
 </head>
 <body>
 
-<!-- FONDO ANIMADO WebGL -->
-<canvas id="bg-canvas"></canvas>
+<header class="top">
+  <div class="wrap">
+    <a href="#inicio" class="mark">JLS<span>.</span></a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#como-trabajo">Cómo trabajo</a></li>
+        <li><a href="#trayectoria">Formación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-<nav>
-  <div class="nav-logo">JLS</div>
-  <ul class="nav-links">
-    <li><a href="#sobre-mi">Sobre mí</a></li>
-    <li><a href="#proyectos">Proyectos</a></li>
-    <li><a href="#experiencia">Experiencia</a></li>
-    <li><a href="#contacto">Contacto</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-inner">
-    <div class="hero-name reveal reveal-delay-1">José Luis Sánchez</div>
-    <h1 class="reveal reveal-delay-2">Economista<br/>enfocado en<br/><em>Data & Estrategia</em></h1>
-    <p class="hero-sub reveal reveal-delay-3">
-      Uso datos para entender problemas reales y proponer soluciones efectivas.
-      Enfoque analítico y crítico para encontrar patrones que no siempre son evidentes.
-    </p>
-    <div class="hero-roles reveal reveal-delay-4">
-      <span class="role-pill">Economista</span>
-      <span class="role-pill">Data Analyst</span>
-      <span class="role-pill">Data Science</span>
-      <span class="role-pill">Estrategia Financiera</span>
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <h1>José Luis<br>Sánchez</h1>
+      <div class="hero-row">
+        <div>
+          <p class="lede">Me meto a fondo en un problema financiero o de negocio, entiendo qué lo mueve y propongo una salida que se pueda ejecutar.</p>
+          <p class="lede-sub">Economista por la UAEMex, en Toluca. Uso finanzas, criterio de negocio y modelos cuantitativos según lo que pida el problema.</p>
+        </div>
+        <div class="stacked">
+          <a href="#proyectos" class="pill pill-solid">Ver proyectos</a>
+          <a href="#contacto" class="pill pill-line">Escríbeme</a>
+          <a href="https://github.com/joseeesz" target="_blank" rel="noopener" class="pill pill-line">GitHub</a>
+        </div>
+      </div>
     </div>
-    <div class="btn-group reveal reveal-delay-5">
-      <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
-      <a href="#contacto" class="btn btn-outline">Contacto</a>
+  </section>
+
+  <div class="tape" aria-label="Resultados destacados">
+    <div class="tape-track">
+      <ul>
+        <li><b>257.2%</b> ROI del sistema antifraude</li>
+        <li><b>25,372 millones</b> proyectados para el fondo RAÍZ en 2046</li>
+        <li><b>11.8% a 8.4%</b> caída máxima de un portafolio en pesos</li>
+        <li><b>1.1% a 0.6%</b> merma por evaporación en una gasolinera</li>
+        <li><b>2M+</b> registros bancarios analizados</li>
+        <li><b>118,571</b> visualizaciones en 6 meses</li>
+        <li><b>1er lugar</b> Programa Interuniversitario Banorte</li>
+      </ul>
+      <ul aria-hidden="true">
+        <li><b>257.2%</b> ROI del sistema antifraude</li>
+        <li><b>25,372 millones</b> proyectados para el fondo RAÍZ en 2046</li>
+        <li><b>11.8% a 8.4%</b> caída máxima de un portafolio en pesos</li>
+        <li><b>1.1% a 0.6%</b> merma por evaporación en una gasolinera</li>
+        <li><b>2M+</b> registros bancarios analizados</li>
+        <li><b>118,571</b> visualizaciones en 6 meses</li>
+        <li><b>1er lugar</b> Programa Interuniversitario Banorte</li>
+      </ul>
     </div>
   </div>
-</section>
 
-<!-- SOBRE MÍ -->
-<section id="sobre-mi">
-  <div class="section-inner">
-    <div class="section-label reveal">Perfil</div>
-    <h2 class="reveal reveal-delay-1">Sobre mí</h2>
-    <div class="section-divider reveal reveal-delay-2"></div>
-    <div class="about-grid">
-      <div class="about-text reveal reveal-delay-2">
-        <p>Soy economista enfocado en data analytics y data science. Me interesa entender cómo las variables influyen en los resultados y utilizar esa información para mejorar la toma de decisiones.</p>
-        <p>Cuento con un enfoque analítico y crítico que me permite identificar patrones y problemas no evidentes, integrando el contexto económico para evitar interpretaciones aisladas de los datos.</p>
-        <p>Trabajo con herramientas como Python, R, SQL, Excel, Power BI y Tableau para limpiar, estructurar y analizar información. Tengo experiencia con bases de datos, APIs y procesos ETL, asegurando la calidad y disponibilidad de los datos.</p>
-        <p>He trabajado en la interpretación de indicadores clave de desempeño, transformando datos en insights claros y accionables.</p>
-        <p>Me caracterizo por un pensamiento estructurado, orientación a resultados y capacidad de adaptación, buscando siempre aportar valor mediante análisis claros y soluciones prácticas.</p>
-      </div>
-      <div class="skills-list reveal reveal-delay-3" id="skills-container">
-        <div class="skill-item">
-          <div class="skill-label"><span>Python</span><span>75%</span></div>
-          <div class="skill-bar-bg"><div class="skill-bar" data-width="75"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-label"><span>R</span><span>75%</span></div>
-          <div class="skill-bar-bg"><div class="skill-bar" data-width="75"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-label"><span>Power BI</span><span>80%</span></div>
-          <div class="skill-bar-bg"><div class="skill-bar" data-width="80"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-label"><span>Tableau</span><span>80%</span></div>
-          <div class="skill-bar-bg"><div class="skill-bar" data-width="80"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-label"><span>Econometría & Modelos</span><span>90%</span></div>
-          <div class="skill-bar-bg"><div class="skill-bar" data-width="90"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-label"><span>SQL</span><span>60%</span></div>
-          <div class="skill-bar-bg"><div class="skill-bar" data-width="60"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-label"><span>ETL</span><span>70%</span></div>
-          <div class="skill-bar-bg"><div class="skill-bar" data-width="70"></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  <section class="block" id="proyectos">
+    <div class="wrap block-grid">
+      <h2>Proyectos<small>Problemas reales de bancos, empresas e inversionistas, resueltos de punta a punta.</small></h2>
+      <div>
+        <article class="project">
+          <div>
+            <div class="kind">Programa Interuniversitario de Finanzas Públicas Banorte, primer lugar 2026</div>
+            <h3>RAÍZ: pensiones para Querétaro sin un solo impuesto nuevo</h3>
+            <p>Lideré al equipo que ganó el primer lugar del programa. Elegí Querétaro como caso de estudio. Revisé su Plan Estatal de Desarrollo, su Ley de Ingresos, su Presupuesto de Egresos y sus techos de financiamiento 2026, donde el estado tiene un margen de deuda de 1,505.29 millones.</p>
+            <p>Encontré que la ampliación de la terminal del Aeropuerto Intercontinental de Querétaro cubre su deuda solo 1.03 veces, así que necesita respaldo de participaciones. Como solución propusimos RAÍZ, un fondo que ahorra la mitad del crecimiento real del Impuesto Sobre Nóminas y paga parte de las pensiones sin crear impuestos nuevos.</p>
+                      </div>
+          <ul class="figures">
+            <li><b>1er lugar</b><span>Programa Interuniversitario Banorte</span></li>
+            <li><b>25,372</b><span>millones acumulados en RAÍZ para 2046</span></li>
+            <li><b>33.85%</b><span>de las pensiones actuales cubiertas</span></li>
+          </ul>
+        </article>
 
-<!-- PROYECTOS -->
-<section id="proyectos">
-  <div class="section-inner">
-    <div class="section-label reveal">Portafolio</div>
-    <h2 class="reveal reveal-delay-1">Proyectos destacados</h2>
-    <div class="section-divider reveal reveal-delay-2"></div>
-    <div class="projects-grid">
-      <div class="project-card reveal reveal-delay-1">
-        <div class="project-tag">Fintech · Machine Learning</div>
-        <a href="https://github.com/joseeesz?tab=repositories" target="_blank" class="github-badge">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          Disponible en GitHub
-        </a>
-        <h3>Sistema de Detección de Fraude AML</h3>
-        <p>Pipeline completo de detección de lavado de dinero con datos sintéticos, feature engineering, modelo Random Forest, API FastAPI e integración con Power BI. ROI cuantificado en reportes ejecutivos.</p>
-        <div class="project-tools">
-          <span class="tool-badge">Python</span>
-          <span class="tool-badge">Random Forest</span>
-          <span class="tool-badge">FastAPI</span>
-          <span class="tool-badge">Power BI</span>
-        </div>
-      </div>
-      <div class="project-card reveal reveal-delay-2">
-        <div class="project-tag">Riesgo Crediticio · BI</div>
-        <a href="https://github.com/joseeesz?tab=repositories" target="_blank" class="github-badge">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          Disponible en GitHub
-        </a>
-        <h3>Credit Risk Analytics — CNBV/Banxico</h3>
-        <p>Análisis de riesgo crediticio usando datos abiertos del sistema financiero mexicano (CNBV + Banxico). Dashboard interactivo con métricas de morosidad, segmentación de cartera y alertas de riesgo.</p>
-        <div class="project-tools">
-          <span class="tool-badge">Python</span>
-          <span class="tool-badge">Power BI</span>
-          <span class="tool-badge">CNBV Data</span>
-          <span class="tool-badge">Banxico API</span>
-        </div>
-      </div>
-      <div class="project-card reveal reveal-delay-3">
-        <div class="project-tag">Pagos · Analytics</div>
-        <a href="https://github.com/joseeesz?tab=repositories" target="_blank" class="github-badge">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          Disponible en GitHub
-        </a>
-        <h3>Fintech Payments Analytics — SPEI</h3>
-        <p>Análisis de flujos de pago del sistema SPEI de Banxico. Visualización de volúmenes, patrones de transferencias interbancarias y tendencias del sistema de pagos mexicano en Tableau.</p>
-        <div class="project-tools">
-          <span class="tool-badge">Tableau</span>
-          <span class="tool-badge">Python</span>
-          <span class="tool-badge">SPEI Banxico</span>
-          <span class="tool-badge">ETL</span>
-        </div>
-      </div>
-      <div class="project-card reveal reveal-delay-1">
-        <div class="project-tag">Mercados · Forecasting</div>
-        <a href="https://github.com/joseeesz?tab=repositories" target="_blank" class="github-badge">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          Disponible en GitHub
-        </a>
-        <h3>Análisis y predicción de rendimientos del mercado financiero</h3>
-        <p>Modelo de regresión del rendimiento del S&P 500 en función de DXY, VIX, Gold y US Treasury Yields. Forecast de precio a 30/60 días con ARIMA/ETS. Activos via Yahoo Finance: S&P 500, NASDAQ 100, Gold, US 10Y Yield, DXY, VIX.</p>
-        <div class="project-tools">
-          <span class="tool-badge">Python</span>
-          <span class="tool-badge">ARIMA/ETS</span>
-          <span class="tool-badge">Yahoo Finance</span>
-          <span class="tool-badge">Regresión</span>
-          <span class="tool-badge">Series de Tiempo</span>
-        </div>
-      </div>
-      <div class="project-card reveal reveal-delay-2">
-        <div class="project-tag">Consultoría · Valuación</div>
-        <h3>Consultoría y Valuación Financiera</h3>
-        <p>Análisis financiero integral a una empresa: revisión de balance general, estado de resultados y comportamiento de ventas. Se aplicó un modelo de valor ajustado con los hallazgos presentados en un informe ejecutivo.</p>
-        <div class="project-tools">
-          <span class="tool-badge">Valuación</span>
-          <span class="tool-badge">Análisis Financiero</span>
-          <span class="tool-badge">Excel</span>
-          <span class="tool-badge">Informe Ejecutivo</span>
-        </div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:2.5rem" class="reveal reveal-delay-3">
-      <a href="https://github.com/joseeesz?tab=repositories" target="_blank" class="btn btn-outline" style="display:inline-flex;align-items:center;gap:0.6rem;border-radius:100px">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-        Ver todos los repositorios en GitHub
-      </a>
-    </div>
-  </div>
-</section>
-<section id="experiencia">
-  <div class="section-inner">
-    <div class="section-label reveal">Trayectoria</div>
-    <h2 class="reveal reveal-delay-1">Experiencia y formación</h2>
-    <div class="section-divider reveal reveal-delay-2"></div>
-    <div class="timeline">
-      <div class="timeline-item reveal">
-        <div class="timeline-date">2024 — Presente</div>
-        <div class="timeline-content">
-          <h3>Consultor independiente en datos y estrategia</h3>
-          <div class="org">Proyectos financieros y de análisis</div>
-          <p>Desarrollo de modelos financieros, análisis de datos y estrategia para proyectos del sector privado, con enfoque en impacto medible y toma de decisiones basada en evidencia.</p>
-        </div>
-      </div>
-      <div class="timeline-item reveal reveal-delay-1">
-        <div class="timeline-date">2021 — Presente</div>
-        <div class="timeline-content">
-          <h3>Licenciatura en Economía</h3>
-          <div class="org">Últimos semestres · México</div>
-          <p>Especialización en econometría, análisis cuantitativo, formulación de proyectos de inversión y finanzas aplicadas.</p>
-        </div>
-      </div>
-      <div class="timeline-item reveal reveal-delay-2">
-        <div class="timeline-date">Abril 2026</div>
-        <div class="timeline-content">
-          <h3>Microsoft Power BI Data Analyst</h3>
-          <div class="org">Certificado Profesional · Microsoft <span style="font-size:0.72rem;color:var(--muted2);font-weight:300">· Coursera</span></div>
-          <p>Data Visualization · Data Model · Data Analysis · Extract, Transform, Load · Microsoft Excel</p>
-        </div>
-      </div>
-      <div class="timeline-item reveal reveal-delay-3">
-        <div class="timeline-date">Enero 2026</div>
-        <div class="timeline-content">
-          <h3>Gestión de Proyectos</h3>
-          <div class="org">Especialización · Tecnológico de Monterrey <span style="font-size:0.72rem;color:var(--muted2);font-weight:300">· Coursera</span></div>
-          <p>Metodologías de gestión, planificación y seguimiento de proyectos en entornos profesionales.</p>
-        </div>
-      </div>
-      <div class="timeline-item reveal reveal-delay-4">
-        <div class="timeline-date">Noviembre 2025</div>
-        <div class="timeline-content">
-          <h3>IBM Data Analyst</h3>
-          <div class="org">Certificado Profesional · IBM <span style="font-size:0.72rem;color:var(--muted2);font-weight:300">· Coursera</span></div>
-          <p>Python Programming · Microsoft Excel · Data Analysis · Spreadsheet Software · Data Visualization</p>
-        </div>
-      </div>
-      <div class="timeline-item reveal reveal-delay-5">
-        <div class="timeline-date">Septiembre 2025</div>
-        <div class="timeline-content">
-          <h3>Finanzas y Contabilidad para la Toma de Decisiones</h3>
-          <div class="org">Especialización · Universidad Anáhuac <span style="font-size:0.72rem;color:var(--muted2);font-weight:300">· Coursera</span></div>
-          <p>Análisis financiero, contabilidad aplicada e interpretación de información para la toma de decisiones estratégicas.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+        <article class="project">
+          <div>
+            <div class="kind">Riesgo crediticio, 2026</div>
+            <h3>Credit Risk Analytics: el impago de la banca mexicana, 13 meses antes</h3>
+            <p>Construí un modelo de riesgo crediticio con datos de CNBV y Banxico: más de 2 millones de registros de 11 bancos a lo largo de 302 meses. El índice de morosidad está en 2.22%, lejos de su máximo histórico de 8.27%, y la concentración del sistema da un HHI de 1,872.</p>
+            <p>Lo más útil: el impago se puede anticipar con 13 meses de rezago frente al tipo de cambio. El monitoreo quedó automatizado en Power BI.</p>
+            <p class="built">Hecho con Python, pandas y Power BI.</p>
+            <a class="repo" href="https://github.com/joseeesz?tab=repositories" target="_blank" rel="noopener">Ver en GitHub</a>
+          </div>
+          <ul class="figures">
+            <li><b>13 meses</b><span>de anticipación del impago</span></li>
+            <li><b>2.22%</b><span>morosidad actual frente a 8.27% histórico</span></li>
+            <li><b>11 bancos</b><span>y 302 meses de historia</span></li>
+          </ul>
+        </article>
 
-<!-- CONTACTO -->
-<section id="contacto">
-  <div class="section-inner">
-    <div class="section-label reveal">Conectemos</div>
-    <h2 class="reveal reveal-delay-1">Contacto</h2>
-    <div class="section-divider reveal reveal-delay-2"></div>
-    <div class="contact-grid">
-      <div class="reveal reveal-delay-2">
-        <p class="contact-text">Abierto a oportunidades en análisis de datos, data science y estrategia financiera. Si tienes un proyecto donde los datos puedan generar impacto real, con gusto conversamos.</p>
-        <div class="contact-links">
-          <a href="mailto:jsanchez.eco@outlook.com" class="contact-link">
-            <span class="contact-icon">✉</span>jsanchez.eco@outlook.com
-          </a>
-          <a href="https://github.com/joseeesz" class="contact-link" target="_blank">
-            <span class="contact-icon">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            </span>github.com/joseeesz
-          </a>
+        <article class="project">
+          <div>
+            <div class="kind">Inversión, 2026</div>
+            <h3>Asignador de Portafolio 2026: invertir en pesos cayendo menos</h3>
+            <p>Armé un motor de riesgo en Python y R con datos de Yahoo Finance y Banxico: 7 activos y 4,689 días. Probé 9 estrategias fuera de muestra durante 15 años, con comisiones reales, y validé el VaR al 99% (41 violaciones contra 35 esperadas).</p>
+            <p>Con un freno de riesgo, la caída máxima de un portafolio 60/40 en pesos bajó de 11.8% a 8.4%. Cada día sale sola una recomendación de compra y venta en un reporte.</p>
+            <p class="built">Hecho con Python, R y un modelo GARCH con correlación dinámica.</p>
+            <a class="repo" href="https://github.com/joseeesz?tab=repositories" target="_blank" rel="noopener">Ver en GitHub</a>
+          </div>
+          <ul class="figures">
+            <li><b>8.4%</b><span>caída máxima, antes 11.8%</span></li>
+            <li><b>15 años</b><span>de prueba fuera de muestra</span></li>
+            <li><b>9</b><span>estrategias comparadas</span></li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <div>
+            <div class="kind">Valuación y operación, febrero a septiembre 2026</div>
+            <h3>Valuación Empresarial: cuánto vale una gasolinera y dónde perdía dinero</h3>
+            <p>Determiné el valor de mercado del negocio con cinco metodologías: flujo de caja descontado con WACC, liquidación, valor sustancial neto, contable ajustado y valor contable.</p>
+            <p>No me quedé en el número. Con un análisis de sensibilidad encontré dónde se perdía dinero: la merma por evaporación bajó de 1.1% a 0.6% y el reabastecimiento de pipas pasó de 6 a 4 días.</p>
+            <p class="built">Hecho en Excel.</p>
+          </div>
+          <ul class="figures">
+            <li><b>0.6%</b><span>merma por evaporación, antes 1.1%</span></li>
+            <li><b>4 días</b><span>de reabastecimiento, antes 6</span></li>
+            <li><b>5</b><span>métodos de valuación</span></li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <div>
+            <div class="kind">Divulgación económica, julio 2025 a marzo 2026</div>
+            <h3>Brigada Universitaria: economía en lenguaje ciudadano, 118,571 vistas</h3>
+            <p>Coordiné un equipo multidisciplinario que tradujo teoría económica a lenguaje ciudadano, con calendario fijo y delegación de entregables. El proyecto ganó una beca.</p>
+            <p>En seis meses sumó 118,571 visualizaciones y 12,197 interacciones; la mejor publicación llegó a 41,315.</p>
+          </div>
+          <ul class="figures">
+            <li><b>118,571</b><span>visualizaciones en 6 meses</span></li>
+            <li><b>12,197</b><span>interacciones</span></li>
+            <li><b>41,315</b><span>vistas en la mejor publicación</span></li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <div>
+            <div class="kind">Fraude y cumplimiento, 2025</div>
+            <h3>Detección de Fraude AML: un sistema que se paga en 1.3 meses</h3>
+            <p>Diseñé un sistema de detección de fraude y lavado de dinero que combina machine learning con reglas de negocio, sobre un dataset sintético que construí. Detectó 23 alertas en 208 clientes y USD $111,718.88 de exposición al riesgo.</p>
+            <p>El valor neto generado es de USD $52,348.70. El modelo quedó conectado a Power BI, listo para que un equipo de cumplimiento lo use.</p>
+            <p class="built">Hecho con Python, Random Forest, Gradient Boosting y Power BI.</p>
+            <a class="repo" href="https://github.com/joseeesz?tab=repositories" target="_blank" rel="noopener">Ver en GitHub</a>
+          </div>
+          <ul class="figures">
+            <li><b>257.2%</b><span>retorno sobre la inversión</span></li>
+            <li><b>$52,348.70</b><span>USD de valor neto</span></li>
+            <li><b>23 de 208</b><span>clientes con alerta</span></li>
+          </ul>
+        </article>      </div>
+    </div>
+  </section>
+
+  <section class="block" id="como-trabajo">
+    <div class="wrap block-grid">
+      <h2>Cómo trabajo</h2>
+      <div>
+        <p class="how-intro">Soy economista. Antes de cualquier análisis quiero entender el contexto, los incentivos y qué decisión está en juego; después elijo el método que el problema pide, no el que está de moda.</p>
+        <div class="how">
+          <div>
+            <h3>Econometría y estadística</h3>
+            <p>Modelo relaciones, pronostico y, sobre todo, valido que el modelo aguante fuera de la muestra.</p>
+            <ul class="kit">
+              <li>Regresión OLS y modelos de series de tiempo ARIMA y ETS</li>
+              <li>Volatilidad GARCH con correlación dinámica DCC</li>
+              <li>Backtesting de VaR y evaluación fuera de muestra</li>
+              <li>Modelos de rezago entre variables macro y financieras</li>
+              <li>Machine learning: Random Forest y Gradient Boosting</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Finanzas</h3>
+            <p>Del valor de una empresa al riesgo de un banco o de un estado, con cifras que se pueden defender.</p>
+            <ul class="kit">
+              <li>Valuación por DCF y WACC, liquidación, sustancial neto, contable ajustado y valor contable</li>
+              <li>Portafolios: CAPM, APT y asignación de activos</li>
+              <li>Finanzas públicas: ingresos, egresos, techos de deuda y cobertura</li>
+              <li>Evaluación de proyectos de inversión</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Negocio</h3>
+            <p>Un análisis sirve cuando cambia una decisión. Traduzco números a acciones y a dinero.</p>
+            <ul class="kit">
+              <li>Análisis de sensibilidad para decisiones operativas</li>
+              <li>ROI, valor neto y payback de cada propuesta</li>
+              <li>Contabilidad y finanzas para la toma de decisiones</li>
+              <li>Gestión de proyectos y liderazgo de equipos</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Herramientas</h3>
+            <p>Las que el problema necesite, de una hoja de cálculo a un modelo en Python o R.</p>
+            <ul class="kit">
+              <li>Excel para modelos financieros y valuación, con Power Query</li>
+              <li>Python: pandas, NumPy, scikit learn y statsmodels</li>
+              <li>R, RStudio y Stata</li>
+              <li>SQL y procesos ETL</li>
+              <li>Power BI, Tableau e IBM Cognos Analytics</li>
+            </ul>
+          </div>
         </div>
-      </div>
-      <div class="reveal reveal-delay-3">
-        <div class="form-group">
-          <label>Nombre</label>
-          <input type="text" placeholder="Tu nombre"/>
-        </div>
-        <div class="form-group">
-          <label>Correo</label>
-          <input type="email" placeholder="tu@correo.com"/>
-        </div>
-        <div class="form-group">
-          <label>Mensaje</label>
-          <textarea placeholder="Cuéntame sobre tu proyecto o propuesta..."></textarea>
-        </div>
-        <button class="btn btn-primary" style="width:100%;border-radius:10px">Enviar mensaje</button>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="block" id="trayectoria">
+    <div class="wrap block-grid">
+      <h2>Formación</h2>
+      <div>
+        <ol class="timeline">
+          <li>
+            <time>2022 a la fecha</time>
+            <div>
+              <h3>Licenciatura en Economía</h3>
+              <div class="org">Universidad Autónoma del Estado de México</div>
+              <p>Noveno semestre. Econometría, análisis cuantitativo, evaluación de proyectos de inversión y finanzas aplicadas.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="subhead">Certificaciones</h3>
+        <ol class="timeline" reversed>
+          <li>
+            <time>Abr 2026</time>
+            <div><h3>Microsoft Power BI Data Analyst</h3><div class="org">Microsoft, en Coursera</div></div>
+          </li>
+          <li>
+            <time>Ene 2026</time>
+            <div><h3>Gestión de Proyectos</h3><div class="org">Tecnológico de Monterrey, en Coursera</div></div>
+          </li>
+          <li>
+            <time>Nov 2025</time>
+            <div><h3>IBM Data Analyst Professional Certificate</h3><div class="org">IBM, en Coursera</div></div>
+          </li>
+          <li>
+            <time>Sep 2025</time>
+            <div><h3>Finanzas y Contabilidad para la Toma de Decisiones</h3><div class="org">Universidad Anáhuac, en Coursera</div></div>
+          </li>
+        </ol>
+
+        <div class="langs">
+          <div><b>Español</b><span>Nativo</span></div>
+          <div><b>Inglés</b><span>B2+</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contacto" style="border-bottom:none">
+    <div class="wrap block-grid">
+      <h2>Contacto</h2>
+      <div class="contact-grid">
+        <div>
+          <p class="contact-intro">Si tienes un problema financiero o de negocio que hay que entender y resolver, platiquemos.</p>
+          <ul class="channels">
+            <li><a href="mailto:jsanchez.eco@outlook.com">jsanchez.eco@outlook.com <small>Correo</small></a></li>
+            <li><a href="https://github.com/joseeesz" target="_blank" rel="noopener">github.com/joseeesz <small>GitHub</small></a></li>
+            <li><div>Toluca, Estado de México <small>Ubicación</small></div></li>
+          </ul>
+        </div>
+        <form id="contact-form">
+          <div class="field">
+            <label for="f-name">Nombre</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-msg">Mensaje</label>
+            <textarea id="f-msg" name="message" placeholder="Cuéntame del proyecto o la vacante" required></textarea>
+          </div>
+          <div class="stacked">
+            <button type="submit" class="pill pill-solid">Escribir correo</button>
+          </div>
+          <p class="form-note">Se abrirá tu app de correo con el mensaje listo.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <div class="footer-name">José Luis Sánchez</div>
-  <div>© 2025 · Economista & Data Analyst · México</div>
+  <div class="wrap">
+    <span>© 2026 José Luis Sánchez</span>
+    <span>Economista en Toluca, México</span>
+  </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-// ============================================================
-// WEBGL SILK SHADER — fondo animado
-// ============================================================
-(function(){
-  const canvas = document.getElementById('bg-canvas');
-  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-  if(!gl) return;
-
-  const VS = `
-    attribute vec2 a_pos;
-    void main(){ gl_Position = vec4(a_pos,0,1); }
-  `;
-
-  const FS = `
-    precision highp float;
-    uniform vec2 u_res;
-    uniform float u_time;
-
-    // Smooth noise helpers
-    vec2 hash2(vec2 p){
-      p = vec2(dot(p,vec2(127.1,311.7)), dot(p,vec2(269.5,183.3)));
-      return -1.0 + 2.0*fract(sin(p)*43758.5453);
-    }
-    float noise(vec2 p){
-      vec2 i = floor(p);
-      vec2 f = fract(p);
-      vec2 u = f*f*(3.0-2.0*f);
-      return mix(mix(dot(hash2(i+vec2(0,0)),f-vec2(0,0)),
-                     dot(hash2(i+vec2(1,0)),f-vec2(1,0)),u.x),
-                 mix(dot(hash2(i+vec2(0,1)),f-vec2(0,1)),
-                     dot(hash2(i+vec2(1,1)),f-vec2(1,1)),u.x),u.y);
-    }
-    float fbm(vec2 p){
-      float v=0.0, a=0.5;
-      for(int i=0;i<5;i++){
-        v+=a*noise(p);
-        p=p*2.1+vec2(1.7,9.2);
-        a*=0.5;
-      }
-      return v;
-    }
-
-    void main(){
-      vec2 uv = gl_FragCoord.xy / u_res;
-      uv.y = 1.0 - uv.y;
-
-      float t = u_time * 0.18;
-
-      // Warped coordinates — creates the silk/fluid feel
-      vec2 q = vec2(fbm(uv + t*0.3), fbm(uv + vec2(1.7,9.2)));
-      vec2 r = vec2(fbm(uv + 2.0*q + vec2(1.7+t*0.15, 9.2)),
-                    fbm(uv + 2.0*q + vec2(8.3+t*0.126, 2.8)));
-      float f = fbm(uv + 2.8*r + t*0.05);
-
-      // Beige dominante con brillos blancos tipo seda
-      vec3 base = vec3(0.961, 0.941, 0.906);   // crema base #f4efe6
-      vec3 white = vec3(0.995, 0.990, 0.982);  // blanco cálido
-      vec3 tan   = vec3(0.880, 0.830, 0.760);  // beige oscuro sutil
-
-      // f va de -0.5 a 0.5 aprox — usamos solo una fracción
-      float wave = f * 0.5 + 0.5; // normalizar a 0..1
-
-      vec3 col = mix(base, tan,   clamp(wave * wave * 0.35, 0.0, 1.0));
-      col       = mix(col,  white, clamp((1.0-wave)*(1.0-wave)*0.55 + f*f*f*0.4, 0.0, 1.0));
-
-      // Vignette muy suave
-      vec2 vig = uv*2.0-1.0;
-      float vignette = 1.0 - dot(vig,vig)*0.08;
-      col *= vignette;
-
-      gl_FragColor = vec4(col, 1.0);
-    }
-  `;
-
-  function compile(type, src){
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    return s;
-  }
-
-  const prog = gl.createProgram();
-  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
-  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
-  gl.linkProgram(prog);
-  gl.useProgram(prog);
-
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
-
-  const posLoc = gl.getAttribLocation(prog, 'a_pos');
-  gl.enableVertexAttribArray(posLoc);
-  gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
-
-  const uRes  = gl.getUniformLocation(prog, 'u_res');
-  const uTime = gl.getUniformLocation(prog, 'u_time');
-
-  function resize(){
-    canvas.width  = window.innerWidth;
-    canvas.height = window.innerHeight;
-    gl.viewport(0, 0, canvas.width, canvas.height);
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  let start = performance.now();
-  function frame(){
-    const t = (performance.now() - start) / 1000;
-    gl.uniform2f(uRes, canvas.width, canvas.height);
-    gl.uniform1f(uTime, t);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    requestAnimationFrame(frame);
-  }
-  frame();
-})();
-
-// ============================================================
-// SCROLL REVEAL
-// ============================================================
-(function(){
-  const items = document.querySelectorAll('.reveal');
-  const obs = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        e.target.classList.add('visible');
-        // animate skill bars when skills section visible
-        if(e.target.id === 'skills-container' || e.target.closest('#skills-container')){
-          animateBars();
-        }
-      }
-    });
-  },{threshold:0.12});
-  items.forEach(el=>obs.observe(el));
-
-  // Hero elements visible immediately
-  setTimeout(()=>{
-    document.querySelectorAll('#hero .reveal').forEach((el,i)=>{
-      setTimeout(()=>el.classList.add('visible'), i*120);
-    });
-  }, 100);
-
-  function animateBars(){
-    document.querySelectorAll('.skill-bar').forEach(bar=>{
-      const w = bar.getAttribute('data-width');
-      bar.style.width = w + '%';
-    });
-  }
-
-  // Also trigger bars when skills container becomes visible
-  const skillsObs = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting) animateBars(); });
-  },{threshold:0.2});
-  const sc = document.getElementById('skills-container');
-  if(sc) skillsObs.observe(sc);
-})();
-
-
+<script>
+document.getElementById('contact-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=this.name.value.trim(),m=this.message.value.trim();
+  window.location.href='mailto:jsanchez.eco@outlook.com?subject='+encodeURIComponent('Contacto desde tu portafolio: '+n)+'&body='+encodeURIComponent(m+'\n\n'+n);
+});
 </script>
 </body>
 </html>
