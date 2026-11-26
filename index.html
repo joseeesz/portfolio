@@ -7,8 +7,11 @@
 <meta name="description" content="Economista en Toluca. Finanzas, negocio y datos para entender un problema y proponer una salida que se pueda ejecutar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Codec Pro';src:local('Codec Pro'),local('CodecPro-Regular'),url('fonts/CodecPro-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Codec Pro';src:local('Codec Pro Bold'),local('CodecPro-Bold'),url('fonts/CodecPro-Bold.woff2') format('woff2');font-weight:600 700;font-display:swap}
+@font-face{font-family:'Codec Pro';src:local('Codec Pro ExtraBold'),local('CodecPro-ExtraBold'),url('fonts/CodecPro-ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --paper:#F5F7F3;
@@ -18,7 +21,8 @@
   --jade:#0F7B5F;
   --jade-soft:#E3EFE8;
   --mint:#7DDBB7;
-  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --title:'Codec Pro','Outfit',system-ui,sans-serif;
+  --display:'Playfair Display',Georgia,serif;
   --body:'Playfair Display',Georgia,serif;
   --wrap:1180px;
 }
@@ -37,7 +41,7 @@ nav a{font-family:var(--display);font-size:.95rem;text-decoration:none;color:var
 nav a:hover{color:var(--ink)}
 
 .hero{padding:6rem 0 4.5rem}
-.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(3.4rem,10vw,8.4rem);line-height:.9;letter-spacing:-.05em}
+.hero h1{font-family:var(--title);font-weight:800;font-size:clamp(3.4rem,10vw,8.4rem);line-height:.92;letter-spacing:-.035em}
 .hero-row{display:grid;grid-template-columns:1fr 280px;gap:4rem;align-items:end;margin-top:2.75rem}
 .lede{font-size:clamp(1.3rem,2.1vw,1.7rem);line-height:1.45;max-width:30ch}
 .lede-sub{font-size:1.05rem;color:var(--muted);margin-top:1.25rem;max-width:46ch}
@@ -156,6 +160,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;font-family:var
   .tape-track{animation:none}
   .tape{overflow-x:auto}
 }
+.mark,.block h2,.project h3,.how h3,.timeline h3,.subhead,.figures b,.tape li b,.langs b{font-family:var(--title)}
+.block h2 small{font-family:var(--body)}
 </style>
 </head>
 <body>
@@ -267,7 +273,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;font-family:var
 
         <article class="project">
           <div>
-            <div class="kind">Valuación y operación, febrero a septiembre 2026</div>
+            <div class="kind">Consultor financiero independiente, febrero a septiembre 2026</div>
             <h3>Valuación Empresarial: cuánto vale una gasolinera y dónde perdía dinero</h3>
             <p>Determiné el valor de mercado del negocio con cinco metodologías: flujo de caja descontado con WACC, liquidación, valor sustancial neto, contable ajustado y valor contable.</p>
             <p>No me quedé en el número. Con un análisis de sensibilidad encontré dónde se perdía dinero: la merma por evaporación bajó de 1.1% a 0.6% y el reabastecimiento de pipas pasó de 6 a 4 días.</p>
@@ -282,7 +288,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;font-family:var
 
         <article class="project">
           <div>
-            <div class="kind">Divulgación económica, julio 2025 a marzo 2026</div>
+            <div class="kind">Coordinador de equipo, agosto 2025 a febrero 2026</div>
             <h3>Brigada Universitaria: economía en lenguaje ciudadano, 118,571 vistas</h3>
             <p>Coordiné un equipo multidisciplinario que tradujo teoría económica a lenguaje ciudadano, con calendario fijo y delegación de entregables. El proyecto ganó una beca.</p>
             <p>En seis meses sumó 118,571 visualizaciones y 12,197 interacciones; la mejor publicación llegó a 41,315.</p>
@@ -298,8 +304,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;font-family:var
           <div>
             <div class="kind">Fraude y cumplimiento, 2025</div>
             <h3>Detección de Fraude AML: un sistema que se paga en 1.3 meses</h3>
-            <p>Diseñé un sistema de detección de fraude y lavado de dinero que combina machine learning con reglas de negocio, sobre un dataset sintético que construí. Detectó 23 alertas en 208 clientes y USD $111,718.88 de exposición al riesgo.</p>
-            <p>El valor neto generado es de USD $52,348.70. El modelo quedó conectado a Power BI, listo para que un equipo de cumplimiento lo use.</p>
+            <p>Diseñé un sistema de detección de fraude y lavado de dinero que combina machine learning con reglas de negocio, probado con datos simulados de 208 clientes. Marcó 23 alertas con USD $111,718.88 de exposición al riesgo.</p>
+            <p>En ese escenario simulado daría un valor neto de USD $52,348.70. El modelo quedó conectado a Power BI, listo para que un equipo de cumplimiento lo use.</p>
             <p class="built">Hecho con Python, Random Forest, Gradient Boosting y Power BI.</p>
             <a class="repo" href="https://github.com/joseeesz?tab=repositories" target="_blank" rel="noopener">Ver en GitHub</a>
           </div>
@@ -371,11 +377,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;font-family:var
       <div>
         <ol class="timeline">
           <li>
-            <time>2022 a la fecha</time>
+            <time>2022 a 2027</time>
             <div>
               <h3>Licenciatura en Economía</h3>
               <div class="org">Universidad Autónoma del Estado de México</div>
-              <p>Noveno semestre. Econometría, análisis cuantitativo, evaluación de proyectos de inversión y finanzas aplicadas.</p>
+              <p>Egreso en 2027. Econometría, análisis cuantitativo, evaluación de proyectos de inversión y finanzas aplicadas.</p>
             </div>
           </li>
         </ol>
@@ -391,12 +397,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;font-family:var
             <div><h3>Gestión de Proyectos</h3><div class="org">Tecnológico de Monterrey, en Coursera</div></div>
           </li>
           <li>
-            <time>Nov 2025</time>
-            <div><h3>IBM Data Analyst Professional Certificate</h3><div class="org">IBM, en Coursera</div></div>
+            <time>Ene 2026</time>
+            <div><h3>Finanzas y Contabilidad para la Toma de Decisiones</h3><div class="org">Universidad Anáhuac México, en Coursera</div></div>
           </li>
           <li>
-            <time>Sep 2025</time>
-            <div><h3>Finanzas y Contabilidad para la Toma de Decisiones</h3><div class="org">Universidad Anáhuac, en Coursera</div></div>
+            <time>Dic 2025</time>
+            <div><h3>IBM Data Analyst</h3><div class="org">IBM, en Coursera</div></div>
           </li>
         </ol>
 
